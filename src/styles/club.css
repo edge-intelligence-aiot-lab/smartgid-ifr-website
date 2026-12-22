@@ -1,0 +1,200 @@
+/* Club lists */
+.cl { background: var(--chalk); }
+.cl__h { font: 800 clamp(44px, 7.4vw, 132px)/.92 var(--sans); letter-spacing: -.05em; }
+.cl__mask { display: block; overflow: hidden; padding-bottom: .06em; }
+.cl__in { display: block; }
+.cl__in.is-accent { color: var(--accent); }
+
+.cl__grid {
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  gap: clamp(30px, 6vw, 120px); margin-top: clamp(50px, 7vw, 110px);
+}
+.cl__aside { position: sticky; top: 110px; align-self: start; max-width: 380px; }
+.cl__img { aspect-ratio: 4/3; border-radius: 6px; }
+.cl__t { margin-top: 16px; font: 800 17px/1.3 var(--sans); }
+.cl__p { margin-top: 6px; color: var(--mute); font-size: 15px; max-width: 34ch; }
+
+.cl__lists { display: flex; flex-direction: column; gap: clamp(40px, 5vw, 72px); }
+.cl__label { display: block; padding-bottom: 12px; margin-bottom: 14px; border-bottom: 2px solid var(--ink); font: 400 12px/1 var(--mono); }
+.cl__item {
+  font: 800 clamp(34px, 4.4vw, 72px)/.98 var(--sans); letter-spacing: -.045em;
+  transition: color .3s, transform .6s var(--ease); width: fit-content;
+}
+.cl__item:hover { color: var(--accent); transform: translateX(14px); }
+.cl__more { color: var(--ghost); }
+
+/* Research team directory */
+.ff {
+  --lift: 0;
+  border-radius: 0 0 calc(var(--lift) * 50%) calc(var(--lift) * 50%) / 0 0 calc(var(--lift) * 22vh) calc(var(--lift) * 22vh);
+  background: var(--paper); overflow: hidden; z-index: 2; box-shadow: 0 50px 80px -40px rgba(0,0,0,.6); }
+.ff__head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; flex-wrap: wrap; }
+.ff__title { font: 900 clamp(68px, 12vw, 210px)/.8 var(--display); text-transform: uppercase; }
+.ff__mask { display: block; overflow: hidden; padding-top: .05em; }
+.ff__big { display: block; }
+.ff__intro { max-width: 28ch; color: var(--mute); font-weight: 500; }
+
+.ff__grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: 28px;
+  margin-top: clamp(40px, 5vw, 80px);
+}
+.ff__item { border-top: 1px solid var(--ghost); }
+.ff__item > * {
+  display: flex; align-items: baseline; gap: 14px; padding: 13px 0;
+  font: 700 clamp(17px, 1.4vw, 21px)/1.2 var(--sans); letter-spacing: -.02em;
+  transition: color .25s, transform .5s var(--ease);
+}
+.ff__n { font: 400 11px/1 var(--mono); color: var(--mute); min-width: 2ch; }
+.ff__item:hover > * { color: var(--accent); transform: translateX(8px); }
+.ff__item.is-you > * { color: var(--accent); }
+.ff__item.is-you a::after { content: '→'; margin-left: auto; }
+
+.ff__card {
+  position: absolute; left: 0; top: 0; z-index: 5; pointer-events: none;
+  width: 220px; aspect-ratio: 4/5; margin: -150px 0 0 24px;
+  border-radius: 8px; overflow: hidden; box-shadow: 0 30px 60px -20px rgba(18,19,24,.5);
+  opacity: 0; scale: .6; transition: opacity .3s, scale .5s var(--ease);
+}
+.ff__card.is-on { opacity: 1; scale: 1; }
+.ff__card .ff__ph { position: absolute; inset: 0; opacity: 0; transition: opacity .35s; }
+.ff__card .ff__ph.is-shown { opacity: 1; }
+.ff__card::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 55%, rgba(1,45,25,.7)); }
+.ff__cardname { z-index: 1; }
+.ff__cardname {
+  position: absolute; left: 12px; right: 12px; bottom: 12px;
+  font: 900 26px/.9 var(--display); text-transform: uppercase; color: var(--paper);
+}
+
+@media (max-width: 1000px) { .ff__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .cl__grid { grid-template-columns: minmax(0, 1fr); }
+  .cl__aside { position: static; }
+  .ff__card { display: none; }
+}
+@media (hover: none) { .ff__card { display: none; } }
+
+/* Featured leadership and mentee portraits, with a compact contributor credit roll. */
+.ff__featured {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(14px, 1.6vw, 24px);
+  margin-top: clamp(42px, 5vw, 76px);
+  align-items: stretch;
+}
+.ff__feature {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--chalk);
+  color: var(--ink);
+  border-radius: 8px;
+  overflow: hidden;
+}
+.ff__feature--leader { grid-column: span 2; }
+.ff__portrait {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 5 / 4;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #c3f0b9 0%, #7fdca0 48%, #0a3a24 100%);
+  color: var(--ink);
+}
+.ff__feature--leader .ff__portrait { aspect-ratio: 5 / 3.1; }
+.ff__portrait::before,
+.ff__portrait::after {
+  content: '';
+  position: absolute;
+  border: 1px solid rgba(1,45,25,.18);
+  border-radius: 50%;
+  width: 70%;
+  aspect-ratio: 1;
+}
+.ff__portrait::after { width: 48%; }
+.ff__portrait img {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+}
+.ff__initials {
+  position: relative;
+  z-index: 0;
+  font: 900 clamp(58px, 8vw, 120px)/.8 var(--display);
+  letter-spacing: -.04em;
+  color: rgba(1,45,25,.76);
+}
+.ff__person-info { padding: clamp(16px, 2vw, 26px); }
+.ff__role {
+  display: inline-block;
+  margin-bottom: 10px;
+  color: var(--accent-deep);
+  font: 700 10px/1.3 var(--mono);
+  text-transform: uppercase;
+  letter-spacing: .09em;
+}
+.ff__person-name {
+  font: 800 clamp(21px, 2.1vw, 32px)/1.02 var(--sans);
+  letter-spacing: -.045em;
+  overflow-wrap: anywhere;
+}
+.ff__feature--leader .ff__person-name { font-size: clamp(28px, 3.2vw, 48px); }
+.ff__person-note { margin-top: 9px; color: var(--mute); font-size: 13px; line-height: 1.45; }
+.ff__credits {
+  margin-top: clamp(52px, 7vw, 100px);
+  padding-top: 24px;
+  border-top: 1px solid var(--ghost);
+}
+.ff__credits-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  margin-bottom: 20px;
+}
+.ff__credits-kicker {
+  color: var(--mute);
+  font: 400 11px/1.4 var(--mono);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+.ff__credits-head h3 {
+  font: 800 clamp(18px, 2vw, 26px)/1.1 var(--sans);
+  letter-spacing: -.03em;
+}
+.ff__credit-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+}
+.ff__credit {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding: 11px 0;
+  border-top: 1px solid var(--ghost);
+  color: var(--mute);
+  font: 500 clamp(12px, 1.1vw, 15px)/1.35 var(--sans);
+}
+.ff__credit .ff__n { flex: 0 0 auto; }
+@media (max-width: 1000px) {
+  .ff__featured { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ff__feature--leader { grid-column: span 2; }
+  .ff__feature--leader .ff__portrait { aspect-ratio: 16 / 7; }
+  .ff__credit-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 600px) {
+  .ff__featured { grid-template-columns: 1fr; gap: 16px; }
+  .ff__feature--leader { grid-column: auto; }
+  .ff__feature--leader .ff__portrait { aspect-ratio: 5 / 3.4; }
+  .ff__portrait { aspect-ratio: 5 / 3.5; }
+  .ff__person-name { font-size: 23px; }
+  .ff__feature--leader .ff__person-name { font-size: 31px; }
+  .ff__credit-list { grid-template-columns: 1fr; }
+  .ff__credits-head { align-items: flex-start; flex-direction: column; }
+}
